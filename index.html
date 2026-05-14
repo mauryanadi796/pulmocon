@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARDS Inflammatory Phenotypes | Pulmocon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Progress bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <span class="nav-logo">Pulmocon</span>
+      <span class="nav-title" id="navTitle">ARDS Inflammatory Phenotypes</span>
+      <div class="nav-controls">
+        <button class="nav-btn" id="btnPrev" onclick="changeSlide(-1)" aria-label="Previous slide">&#8592;</button>
+        <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">0</span></span>
+        <button class="nav-btn" id="btnNext" onclick="changeSlide(1)" aria-label="Next slide">&#8594;</button>
+        <button class="nav-btn menu-btn" onclick="toggleMenu()" aria-label="Slide menu">&#9776;</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Slide menu overlay -->
+  <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+  <div class="slide-menu" id="slideMenu">
+    <h3>Slides</h3>
+    <ul id="menuList"></ul>
+  </div>
+
+  <!-- Presentation container -->
+  <div class="presentation" id="presentation">
+
+    <!-- Slide 1: Title -->
+    <section class="slide active" data-title="Title">
+      <div class="slide-content title-slide">
+        <div class="conference-badge">Pulmocon 2024</div>
+        <h1 class="title-main">ARDS<br><span class="accent">Inflammatory Phenotypes</span></h1>
+        <p class="title-sub">Precision Medicine in Acute Respiratory Distress Syndrome</p>
+        <div class="title-divider"></div>
+        <div class="speaker-info">
+          <p class="speaker-dept">Department of Pulmonary & Critical Care Medicine</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Agenda -->
+    <section class="slide" data-title="Overview">
+      <div class="slide-content">
+        <h2 class="slide-heading">Overview</h2>
+        <div class="agenda-grid">
+          <div class="agenda-item" onclick="goToSlide(3)">
+            <div class="agenda-num">01</div>
+            <div class="agenda-text">
+              <strong>ARDS — The Heterogeneity Problem</strong>
+              <span>Berlin Definition &amp; epidemiology</span>
+            </div>
+          </div>
+          <div class="agenda-item" onclick="goToSlide(5)">
+            <div class="agenda-num">02</div>
+            <div class="agenda-text">
+              <strong>Phenotyping Concept</strong>
+              <span>Latent class analysis &amp; discovery</span>
+            </div>
+          </div>
+          <div class="agenda-item" onclick="goToSlide(7)">
+            <div class="agenda-num">03</div>
+            <div class="agenda-text">
+              <strong>Phenotype 1 vs. Phenotype 2</strong>
+              <span>Hypo- vs. hyper-inflammatory</span>
+            </div>
+          </div>
+          <div class="agenda-item" onclick="goToSlide(9)">
+            <div class="agenda-num">04</div>
+            <div class="agenda-text">
+              <strong>Biomarkers</strong>
+              <span>IL-6, IL-8, sTNFR1, PAI-1 &amp; more</span>
+            </div>
+          </div>
+          <div class="agenda-item" onclick="goToSlide(11)">
+            <div class="agenda-num">05</div>
+            <div class="agenda-text">
+              <strong>Treatment Implications</strong>
+              <span>Phenotype-guided therapy trials</span>
+            </div>
+          </div>
+          <div class="agenda-item" onclick="goToSlide(14)">
+            <div class="agenda-num">06</div>
+            <div class="agenda-text">
+              <strong>Future Directions &amp; Summary</strong>
+              <span>Enrichment strategies &amp; take-home messages</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: ARDS Definition -->
+    <section class="slide" data-title="Berlin Definition">
+      <div class="slide-content">
+        <h2 class="slide-heading">Acute Respiratory Distress Syndrome</h2>
+        <h3 class="slide-subheading">Berlin Definition (2012)</h3>
+        <div class="card-row">
+          <div class="card card-blue">
+            <div class="card-icon">&#9201;</div>
+            <h4>Timing</h4>
+            <p>Onset within <strong>1 week</strong> of a known clinical insult or new/worsening respiratory symptoms</p>
+          </div>
+          <div class="card card-blue">
+            <div class="card-icon">&#129330;</div>
+            <h4>Chest Imaging</h4>
+            <p>Bilateral opacities not fully explained by effusions, collapse, or nodules</p>
+          </div>
+          <div class="card card-blue">
+            <div class="card-icon">&#9829;</div>
+            <h4>Origin of Oedema</h4>
+            <p>Not fully explained by cardiac failure or fluid overload</p>
+          </div>
+          <div class="card card-blue">
+            <div class="card-icon">&#128168;</div>
+            <h4>Oxygenation</h4>
+            <p>PaO₂/FiO₂ ≤ 300 mmHg with PEEP ≥ 5 cmH₂O</p>
+          </div>
+        </div>
+        <div class="severity-bar">
+          <div class="sev-item sev-mild"><span>Mild</span><small>201–300</small></div>
+          <div class="sev-item sev-mod"><span>Moderate</span><small>101–200</small></div>
+          <div class="sev-item sev-sev"><span>Severe</span><small>≤ 100</small></div>
+        </div>
+        <p class="source-note">ARDS Definition Task Force. JAMA 2012;307(23):2526–33.</p>
+      </div>
+    </section>
+
+    <!-- Slide 4: Epidemiology -->
+    <section class="slide" data-title="Epidemiology">
+      <div class="slide-content">
+        <h2 class="slide-heading">ARDS — Epidemiology &amp; Burden</h2>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num">3M</div>
+            <div class="stat-label">patients/year worldwide</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">~10%</div>
+            <div class="stat-label">of all ICU admissions</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">30–40%</div>
+            <div class="stat-label">hospital mortality</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">$6.5B</div>
+            <div class="stat-label">annual healthcare cost (US)</div>
+          </div>
+        </div>
+        <div class="callout callout-warning">
+          <strong>The Core Problem:</strong> Despite decades of research, <em>no pharmacological therapy</em> has consistently improved outcomes in unselected ARDS populations. The key reason is <strong>biological heterogeneity</strong>.
+        </div>
+        <div class="two-col">
+          <div>
+            <h4>Common Causes</h4>
+            <ul class="bullet-list">
+              <li>Pneumonia (most common — 60%)</li>
+              <li>Sepsis &amp; non-pulmonary infection</li>
+              <li>Aspiration of gastric contents</li>
+              <li>Major trauma / transfusion</li>
+              <li>Pancreatitis</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Why Trials Fail</h4>
+            <ul class="bullet-list">
+              <li>Heterogeneous population enrolled</li>
+              <li>One-size-fits-all approach</li>
+              <li>Pathophysiology-agnostic randomisation</li>
+              <li>Biological signal diluted by noise</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Phenotyping Concept -->
+    <section class="slide" data-title="Phenotyping Concept">
+      <div class="slide-content">
+        <h2 class="slide-heading">The Phenotyping Approach</h2>
+        <h3 class="slide-subheading">Latent Class Analysis — Calfee et al., 2014</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <h4>2004 — NHLBI ARDSNET ALVEOLI Trial</h4>
+              <p>Post-hoc LCA of plasma biomarkers in 902 patients identified two distinct subphenotypes</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <h4>2014 — Calfee CS et al. <em>Lancet Respir Med</em></h4>
+              <p>Phenotypes validated across multiple ARDS Network trials (FACTT, ARMA). Reproducible in different cohorts and insults.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <h4>2019–2023 — Validation &amp; Enrichment</h4>
+              <p>Phenotypes identified by parsimonious models (3–4 variables), machine learning classifiers, and point-of-care feasibility demonstrated</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <h4>Now — Prospective Application</h4>
+              <p>PHENIX trial and others actively testing phenotype-enriched randomisation strategies</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: What is LCA -->
+    <section class="slide" data-title="Latent Class Analysis">
+      <div class="slide-content">
+        <h2 class="slide-heading">Latent Class Analysis (LCA)</h2>
+        <div class="two-col">
+          <div>
+            <div class="callout callout-info">
+              <strong>What is LCA?</strong><br>
+              A statistical method that identifies unobserved (latent) subgroups within a heterogeneous population based on patterns of observed variables.
+            </div>
+            <h4 style="margin-top:1.2rem;">Variables used in ARDS LCA:</h4>
+            <ul class="bullet-list">
+              <li>Plasma biomarkers (IL-8, sTNFR1, PAI-1, IL-6, Ang-2)</li>
+              <li>Clinical variables (vasopressor use, bicarbonate, creatinine)</li>
+              <li>Demographics</li>
+            </ul>
+            <h4 style="margin-top:1rem;">Key properties:</h4>
+            <ul class="bullet-list">
+              <li>Data-driven — no a priori assumptions</li>
+              <li>Assigns probability of phenotype membership</li>
+              <li>Optimal class number by BIC/AIC criteria</li>
+            </ul>
+          </div>
+          <div class="lca-visual">
+            <div class="lca-box lca-all">
+              <strong>ARDS Population</strong>
+              <small>Heterogeneous cohort</small>
+            </div>
+            <div class="lca-arrow">LCA &#8595;</div>
+            <div class="lca-split">
+              <div class="lca-box lca-p1">
+                <strong>Phenotype 1</strong>
+                <small>Hypo-inflammatory</small>
+                <span class="badge badge-green">~70%</span>
+              </div>
+              <div class="lca-box lca-p2">
+                <strong>Phenotype 2</strong>
+                <small>Hyper-inflammatory</small>
+                <span class="badge badge-red">~30%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Phenotype 1 -->
+    <section class="slide" data-title="Phenotype 1 (Hypo-inflammatory)">
+      <div class="slide-content">
+        <h2 class="slide-heading">Phenotype 1 — Hypo-inflammatory</h2>
+        <div class="phenotype-banner phenotype-banner-p1">Phenotype 1 &nbsp;|&nbsp; ~68–70% of ARDS patients</div>
+        <div class="card-row">
+          <div class="card card-green">
+            <h4>&#129516; Inflammatory Profile</h4>
+            <ul class="card-list">
+              <li>Lower plasma IL-6, IL-8</li>
+              <li>Lower sTNFR1</li>
+              <li>Lower PAI-1</li>
+              <li>Lower Ang-2</li>
+            </ul>
+          </div>
+          <div class="card card-green">
+            <h4>&#127973; Clinical Features</h4>
+            <ul class="card-list">
+              <li>Less shock / vasopressor use</li>
+              <li>Higher bicarbonate</li>
+              <li>Lower serum creatinine</li>
+              <li>Less metabolic acidosis</li>
+            </ul>
+          </div>
+          <div class="card card-green">
+            <h4>&#128200; Outcomes</h4>
+            <ul class="card-list">
+              <li>28-day mortality ~22–26%</li>
+              <li>More ventilator-free days</li>
+              <li>More organ-failure-free days</li>
+              <li>Higher rate of discharge alive</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout callout-success">
+          <strong>Phenotype 1 characteristics:</strong> Less severe systemic inflammation, preserved organ function, lower mortality — the "better" prognosis group.
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Phenotype 2 -->
+    <section class="slide" data-title="Phenotype 2 (Hyper-inflammatory)">
+      <div class="slide-content">
+        <h2 class="slide-heading">Phenotype 2 — Hyper-inflammatory</h2>
+        <div class="phenotype-banner phenotype-banner-p2">Phenotype 2 &nbsp;|&nbsp; ~30–32% of ARDS patients</div>
+        <div class="card-row">
+          <div class="card card-red">
+            <h4>&#128293; Inflammatory Profile</h4>
+            <ul class="card-list">
+              <li>Higher plasma IL-6, IL-8</li>
+              <li>Higher sTNFR1 (5–10× elevated)</li>
+              <li>Higher PAI-1</li>
+              <li>Higher Ang-2</li>
+            </ul>
+          </div>
+          <div class="card card-red">
+            <h4>&#128168; Clinical Features</h4>
+            <ul class="card-list">
+              <li>Frequent vasopressor dependence</li>
+              <li>Severe metabolic acidosis</li>
+              <li>Multi-organ dysfunction</li>
+              <li>Higher APACHE III scores</li>
+            </ul>
+          </div>
+          <div class="card card-red">
+            <h4>&#128308; Outcomes</h4>
+            <ul class="card-list">
+              <li>28-day mortality ~44–52%</li>
+              <li>Fewer ventilator-free days</li>
+              <li>Frequent MSOF</li>
+              <li>Lower ICU survival</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout callout-danger">
+          <strong>Phenotype 2 characteristics:</strong> Profound systemic hyperinflammation, endothelial injury, coagulopathy, multi-organ failure — the "high-risk" group most likely to benefit from targeted anti-inflammatory therapy.
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Head-to-head comparison table -->
+    <section class="slide" data-title="Phenotype Comparison">
+      <div class="slide-content">
+        <h2 class="slide-heading">Phenotype 1 vs. Phenotype 2 — At a Glance</h2>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="th-p1">Phenotype 1 (Hypo-inflammatory)</th>
+                <th class="th-p2">Phenotype 2 (Hyper-inflammatory)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Prevalence</td><td>~68–70%</td><td>~30–32%</td></tr>
+              <tr><td>IL-6 (pg/mL)</td><td>Low (&lt;200)</td><td>High (&gt;1000)</td></tr>
+              <tr><td>IL-8 (pg/mL)</td><td>Low</td><td>Markedly elevated</td></tr>
+              <tr><td>sTNFR1 (ng/mL)</td><td>&lt;4</td><td>&gt;10</td></tr>
+              <tr><td>PAI-1 (ng/mL)</td><td>Low</td><td>High (coagulopathy)</td></tr>
+              <tr><td>Ang-2 (pg/mL)</td><td>Low</td><td>High (endothelial injury)</td></tr>
+              <tr><td>Vasopressor use</td><td>Less frequent</td><td>Frequent (&gt;80%)</td></tr>
+              <tr><td>Serum bicarbonate</td><td>Higher (≥22 mEq/L)</td><td>Lower (&lt;20 mEq/L)</td></tr>
+              <tr><td>Creatinine</td><td>Lower</td><td>Higher (AKI)</td></tr>
+              <tr><td>28-day mortality</td><td class="highlight-green">22–26%</td><td class="highlight-red">44–52%</td></tr>
+              <tr><td>Ventilator-free days</td><td class="highlight-green">More</td><td class="highlight-red">Fewer</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-note">Calfee CS et al. Lancet Respir Med 2014; Bos LD et al. AJRCCM 2017; Sinha P et al. Crit Care Med 2020.</p>
+      </div>
+    </section>
+
+    <!-- Slide 10: Key Biomarkers -->
+    <section class="slide" data-title="Key Biomarkers">
+      <div class="slide-content">
+        <h2 class="slide-heading">Key Biomarkers in ARDS Phenotyping</h2>
+        <div class="biomarker-grid">
+          <div class="biomarker-card">
+            <div class="bm-icon bm-blue">IL-6</div>
+            <h4>Interleukin-6</h4>
+            <p>Pro-inflammatory cytokine; reflects systemic inflammation and correlates with severity of lung injury</p>
+            <div class="bm-bar"><div class="bm-fill" style="width:85%"></div></div>
+            <small>Discriminatory power: High</small>
+          </div>
+          <div class="biomarker-card">
+            <div class="bm-icon bm-orange">IL-8</div>
+            <h4>Interleukin-8</h4>
+            <p>Potent neutrophil chemoattractant; elevated in BAL and plasma. Single strongest LCA variable</p>
+            <div class="bm-bar"><div class="bm-fill" style="width:92%"></div></div>
+            <small>Discriminatory power: Very High</small>
+          </div>
+          <div class="biomarker-card">
+            <div class="bm-icon bm-red">sTNFR1</div>
+            <h4>Soluble TNF Receptor 1</h4>
+            <p>Marker of TNF-α signalling; durable signal (not rapidly cleared). Most stable biomarker in LCA models</p>
+            <div class="bm-bar"><div class="bm-fill" style="width:95%"></div></div>
+            <small>Discriminatory power: Highest</small>
+          </div>
+          <div class="biomarker-card">
+            <div class="bm-icon bm-purple">PAI-1</div>
+            <h4>Plasminogen Activator Inhibitor-1</h4>
+            <p>Marker of endothelial dysfunction &amp; fibrinolytic shutdown; reflects coagulopathy</p>
+            <div class="bm-bar"><div class="bm-fill" style="width:78%"></div></div>
+            <small>Discriminatory power: High</small>
+          </div>
+          <div class="biomarker-card">
+            <div class="bm-icon bm-teal">Ang-2</div>
+            <h4>Angiopoietin-2</h4>
+            <p>Endothelial destabilisation marker; predicts vascular leak and pulmonary oedema</p>
+            <div class="bm-bar"><div class="bm-fill" style="width:80%"></div></div>
+            <small>Discriminatory power: High</small>
+          </div>
+          <div class="biomarker-card">
+            <div class="bm-icon bm-green">SP-D</div>
+            <h4>Surfactant Protein D</h4>
+            <p>Type II pneumocyte injury marker; indicates alveolar epithelial damage</p>
+            <div class="bm-bar"><div class="bm-fill" style="width:65%"></div></div>
+            <small>Discriminatory power: Moderate</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11: Treatment Implications -->
+    <section class="slide" data-title="Treatment Implications">
+      <div class="slide-content">
+        <h2 class="slide-heading">Treatment Implications — Phenotype-Guided Therapy</h2>
+        <div class="callout callout-info">
+          <strong>Core principle:</strong> Therapies that are harmful (or neutral) in Phenotype 1 may be beneficial in Phenotype 2 — and vice versa. Subphenotyping can rescue failed trials through treatment interaction analysis.
+        </div>
+        <div class="trial-grid">
+          <div class="trial-card">
+            <div class="trial-name">FACTT Trial<br><small>(Fluid Management)</small></div>
+            <div class="trial-finding">
+              <span class="badge badge-green">P1 Benefit</span> Conservative fluid strategy → improved VFDs in Phenotype 1<br>
+              <span class="badge badge-red">P2 Benefit</span> Liberal fluid strategy → possibly better in Phenotype 2
+            </div>
+          </div>
+          <div class="trial-card">
+            <div class="trial-name">ARMA Trial<br><small>(Tidal Volume)</small></div>
+            <div class="trial-finding">
+              <span class="badge badge-orange">Both</span> Low tidal volume (6 mL/kg IBW) beneficial regardless of phenotype — but survival benefit greater in P2
+            </div>
+          </div>
+          <div class="trial-card">
+            <div class="trial-name">Statins (HARP-2)<br><small>(Rosuvastatin)</small></div>
+            <div class="trial-finding">
+              <span class="badge badge-red">P2 Benefit</span> Rosuvastatin improved outcomes in Phenotype 2 (hyper-inflammatory)<br>
+              <span class="badge badge-warning">P1 Harm</span> No benefit / potential harm in Phenotype 1
+            </div>
+          </div>
+          <div class="trial-card">
+            <div class="trial-name">Simvastatin<br><small>(SAILS Trial)</small></div>
+            <div class="trial-finding">
+              <span class="badge badge-red">P2 Signal</span> Statins showed signal of benefit in hyper-inflammatory subgroup — supports phenotype-enriched design
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 12: Fluid Management Deep Dive -->
+    <section class="slide" data-title="Fluid Strategy by Phenotype">
+      <div class="slide-content">
+        <h2 class="slide-heading">Fluid Management — FACTT Re-analysis</h2>
+        <h3 class="slide-subheading">Calfee et al. <em>Lancet Respir Med</em> 2014 (FACTT subgroup)</h3>
+        <div class="factt-visual">
+          <div class="factt-group">
+            <div class="factt-header factt-p1">Phenotype 1</div>
+            <div class="factt-content">
+              <div class="factt-strategy factt-conservative">
+                <strong>Conservative Fluid</strong>
+                <div class="outcome-bar good"><div class="outcome-fill" style="width:75%"></div></div>
+                <small>&#8593; VFDs, &#8595; mortality — <strong>BENEFIT</strong></small>
+              </div>
+              <div class="factt-strategy factt-liberal">
+                <strong>Liberal Fluid</strong>
+                <div class="outcome-bar bad"><div class="outcome-fill-bad" style="width:50%"></div></div>
+                <small>Worse outcomes — <strong>HARM</strong></small>
+              </div>
+            </div>
+          </div>
+          <div class="factt-group">
+            <div class="factt-header factt-p2">Phenotype 2</div>
+            <div class="factt-content">
+              <div class="factt-strategy factt-conservative">
+                <strong>Conservative Fluid</strong>
+                <div class="outcome-bar bad"><div class="outcome-fill-bad" style="width:45%"></div></div>
+                <small>No benefit / possible harm — <strong>NEUTRAL</strong></small>
+              </div>
+              <div class="factt-strategy factt-liberal">
+                <strong>Liberal Fluid</strong>
+                <div class="outcome-bar good"><div class="outcome-fill" style="width:65%"></div></div>
+                <small>Better VFDs — <strong>SIGNAL</strong></small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="callout callout-warning">
+          <strong>Key take-away:</strong> The same fluid strategy has <em>opposite effects</em> depending on ARDS phenotype. This is the definitive case for phenotype-guided randomisation.
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 13: Parsimonious Model -->
+    <section class="slide" data-title="Bedside Phenotyping">
+      <div class="slide-content">
+        <h2 class="slide-heading">Towards Bedside Phenotyping</h2>
+        <div class="two-col">
+          <div>
+            <h3 class="slide-subheading">Parsimonious Classifier</h3>
+            <p>Sinha et al. <em>Am J Respir Crit Care Med</em> 2020 showed that a <strong>3-variable model</strong> can classify phenotype with high accuracy:</p>
+            <div class="var-list">
+              <div class="var-item var-item-1">
+                <span class="var-num">1</span>
+                <div><strong>sTNFR1</strong> (plasma) — the single most discriminating biomarker</div>
+              </div>
+              <div class="var-item var-item-2">
+                <span class="var-num">2</span>
+                <div><strong>Vasopressor use</strong> — readily available clinical variable</div>
+              </div>
+              <div class="var-item var-item-3">
+                <span class="var-num">3</span>
+                <div><strong>Serum bicarbonate</strong> — standard metabolic panel</div>
+              </div>
+            </div>
+            <div class="callout callout-success" style="margin-top:1rem;">
+              AUC &gt;0.90 for phenotype assignment — comparable to full biomarker panel
+            </div>
+          </div>
+          <div>
+            <h3 class="slide-subheading">Machine Learning Approaches</h3>
+            <ul class="bullet-list">
+              <li>Random forest classifiers trained on EHR data</li>
+              <li>Real-time phenotype prediction at ICU admission</li>
+              <li>NLP on clinical notes to enrich phenotype probability</li>
+              <li>Point-of-care IL-8 lateral flow assay (feasibility shown)</li>
+            </ul>
+            <div class="callout callout-info" style="margin-top:1rem;">
+              <strong>Goal:</strong> Identify phenotype within <strong>4–6 hours</strong> of ARDS diagnosis — before randomisation window closes in trials.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 14: Future Directions -->
+    <section class="slide" data-title="Future Directions">
+      <div class="slide-content">
+        <h2 class="slide-heading">Future Directions</h2>
+        <div class="future-grid">
+          <div class="future-card">
+            <div class="future-num">01</div>
+            <h4>Prospective Phenotype-Enriched Trials</h4>
+            <p>PHENIX RCT and others using real-time phenotyping to enrich randomisation — moving from post-hoc to prospective precision medicine</p>
+          </div>
+          <div class="future-card">
+            <div class="future-num">02</div>
+            <h4>COVID-19 ARDS Phenotyping</h4>
+            <p>Distinct inflammatory pattern in SARS-CoV-2 ARDS; some evidence of phenotype-specific treatment response to steroids and IL-6 inhibitors</p>
+          </div>
+          <div class="future-card">
+            <div class="future-num">03</div>
+            <h4>Genomic &amp; Multi-omic Integration</h4>
+            <p>Transcriptomic endotypes (Hyper / Hypo) align with clinical phenotypes; SNPs in IL-6 and TNF pathways predict phenotype</p>
+          </div>
+          <div class="future-card">
+            <div class="future-num">04</div>
+            <h4>Targetable Pathways</h4>
+            <p>Phenotype 2 as platform for anti-IL-8 antibodies, complement inhibitors, anti-TNF therapy, and novel Ang-2 antagonists</p>
+          </div>
+          <div class="future-card">
+            <div class="future-num">05</div>
+            <h4>Paediatric ARDS Phenotyping</h4>
+            <p>Two analogous phenotypes identified in pARDS cohorts — extending precision medicine to children with lung injury</p>
+          </div>
+          <div class="future-card">
+            <div class="future-num">06</div>
+            <h4>Point-of-Care Biomarker Platforms</h4>
+            <p>Rapid multiplex immunoassay panels enabling phenotyping at the bedside within 1 hour of blood draw — scalable implementation</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 15: Summary -->
+    <section class="slide" data-title="Summary">
+      <div class="slide-content">
+        <h2 class="slide-heading">Summary &amp; Take-Home Messages</h2>
+        <div class="takeaway-list">
+          <div class="takeaway-item">
+            <div class="ta-num">1</div>
+            <div class="ta-text">ARDS is <strong>biologically heterogeneous</strong> — a major reason why pharmacological trials have largely failed</div>
+          </div>
+          <div class="takeaway-item">
+            <div class="ta-num">2</div>
+            <div class="ta-text">LCA identifies two reproducible phenotypes: <strong>Phenotype 1 (hypo-inflammatory, ~70%)</strong> and <strong>Phenotype 2 (hyper-inflammatory, ~30%)</strong></div>
+          </div>
+          <div class="takeaway-item">
+            <div class="ta-num">3</div>
+            <div class="ta-text">Key differentiating biomarkers: <strong>sTNFR1, IL-8, IL-6, PAI-1, Ang-2</strong> — sTNFR1 is the single most discriminating variable</div>
+          </div>
+          <div class="takeaway-item">
+            <div class="ta-num">4</div>
+            <div class="ta-text">Treatment responses differ <strong>qualitatively</strong> by phenotype — same therapy can benefit one group and harm another (FACTT fluid trial)</div>
+          </div>
+          <div class="takeaway-item">
+            <div class="ta-num">5</div>
+            <div class="ta-text">A parsimonious <strong>3-variable classifier</strong> (sTNFR1, vasopressor use, bicarbonate) achieves AUC &gt;0.90 — feasible at bedside</div>
+          </div>
+          <div class="takeaway-item">
+            <div class="ta-num">6</div>
+            <div class="ta-text">The future is <strong>phenotype-enriched prospective trials</strong> — PHENIX and others are translating this framework into clinical practice</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 16: References -->
+    <section class="slide" data-title="References">
+      <div class="slide-content">
+        <h2 class="slide-heading">Key References</h2>
+        <div class="ref-list">
+          <div class="ref-item">
+            <span class="ref-num">1.</span>
+            <span>ARDS Definition Task Force. <em>Acute respiratory distress syndrome: the Berlin Definition.</em> JAMA. 2012;307(23):2526–33.</span>
+          </div>
+          <div class="ref-item">
+            <span class="ref-num">2.</span>
+            <span>Calfee CS, et al. <em>Subphenotypes in acute respiratory distress syndrome: latent class analysis of data from two randomised controlled trials.</em> Lancet Respir Med. 2014;2(8):611–20.</span>
+          </div>
+          <div class="ref-item">
+            <span class="ref-num">3.</span>
+            <span>Calfee CS, et al. <em>Distinct molecular phenotypes of direct vs. indirect ARDS in single-center and multicenter studies.</em> Chest. 2015;147(6):1539–48.</span>
+          </div>
+          <div class="ref-item">
+            <span class="ref-num">4.</span>
+            <span>Bos LD, et al. <em>Identification of distinct biological phenotypes in patients with acute respiratory distress syndrome by cluster analysis.</em> Thorax. 2017;72(10):876–83.</span>
+          </div>
+          <div class="ref-item">
+            <span class="ref-num">5.</span>
+            <span>Famous KR, et al. <em>Acute Respiratory Distress Syndrome Subphenotypes Respond Differently to Randomized Fluid Management Strategy.</em> Am J Respir Crit Care Med. 2017;195(3):331–8.</span>
+          </div>
+          <div class="ref-item">
+            <span class="ref-num">6.</span>
+            <span>Sinha P, et al. <em>Latent Class Analysis of ARDS Subphenotypes: A Secondary Analysis of the Statins for Acutely Injured Lungs from Sepsis (SAILS) Study.</em> Intensive Care Med. 2018;44(11):1859–69.</span>
+          </div>
+          <div class="ref-item">
+            <span class="ref-num">7.</span>
+            <span>Sinha P, et al. <em>Identifying the Hyper-inflammatory and Hypo-inflammatory Phenotypes — A Parsimonious 3-Variable Model.</em> Am J Respir Crit Care Med. 2020;201(2):155–64.</span>
+          </div>
+          <div class="ref-item">
+            <span class="ref-num">8.</span>
+            <span>Matthay MA, et al. <em>Phenotypes and personalized medicine in the acute respiratory distress syndrome.</em> Intensive Care Med. 2020;46(12):2136–52.</span>
+          </div>
+        </div>
+        <div class="conference-footer">
+          <span>Pulmocon 2024</span>
+          <span>|</span>
+          <span>ARDS Inflammatory Phenotypes</span>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end #presentation -->
+
+  <!-- Keyboard hint -->
+  <div class="keyboard-hint" id="keyboardHint">
+    <span>&#8592; &#8594; Arrow keys to navigate</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
